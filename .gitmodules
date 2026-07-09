@@ -1,6 +1,0 @@
-[submodule "UFTPIBIC"]
-	path = UFTPIBIC
-	url = https://github.com/UFTeX/UFTPIBIC.git
-[submodule "UFTDocs"]
-	path = UFTDocs
-	url = https://github.com/UFTeX/UFTDocs.git
