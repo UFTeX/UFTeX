@@ -11,7 +11,6 @@ A classe _uftex_ vem pré-configurada para cinco tipos de documentos distintos, 
 - ```tcc``` -- devido à mudança de grade do curso e na uma tentativa de generalizar à outros curso o projeto, esse opção cria uma capa formatada e folha de rosto ao documento, com o rótulo de Trabalho de Conclusão de Curso.
 - ```tcc1``` -- devido à mudança de grade do curso e na uma tentativa de generalizar à outros curso o projeto, esse opção cria uma capa formatada e folha de rosto ao documento, com o rótulo de Trabalho de Conclusão de Curso I.
 - ```tcc2``` -- devido à mudança de grade do curso e na uma tentativa de generalizar à outros curso o projeto, esse opção cria uma capa formatada e folha de rosto ao documento, com o rótulo de Trabalho de Conclusão de Curso II.
-- ```project``` -- utilizada para estilização do documento para criação de um pré-projeto do trabalho. Essa opção deve ser utilizada em conjunto com a opção ```tcc```, ```tcc1``` ou ```tcc2```.
 - ```latosensu``` -- utilizada para estilização do documento com o rótulo de Pós-Graduação _Latu Senso_.
 -  ```mscqualify``` – utilizada para estilização do documento de qualificação a nível de mestrado com o rótulo
    de Pós-Graduação *Stricto Sensu*.
@@ -39,7 +38,7 @@ Você deve chamar o macro ```\frontmatter``` imediatamente após o ```\maketitle
 
 ### Capa 
 
-Este elemento é automaticamente construído pelo comando ```\maketitle```. A opção de documento ```project``` inibe a construção do elemento capa.
+Este elemento é automaticamente construído pelo comando ```\maketitle```.
 
 Obrigatoriamente, para a construção do elemento capa, devem ser inseridos os seguintes comandos:
 
@@ -54,9 +53,8 @@ Obrigatoriamente, para a construção do elemento capa, devem ser inseridos os s
 ```
 
 Mais de um orientador pode ser adicionado, para o caso de trabalhos co-orientados.
-- ```\department{}``` -- Quanto ao departamento, a princípio estão cadastradas as seguintes abreviaturas: EC (Engenharia Civil), EE (Engenharia Elétrica), EA (Engenharia Ambiental), CC (Ciência da Computação), LC (Licenciatura em Computação), AL (Engenharia de Alimentos), SAD (Sistemas de Apoio à Decisão), CD (Ciência de Dados), GGTI (Gestão e Governança de Tecnologia da Informação), IA (Inteligência Aritificial) e PPGGTD (Governança e Transformação Digital). Você deve especificar o seu departamento usando uma das abreviaturas acima, por exemplo, ```\department{CC}```.
-- ```\date{}{}``` -- Este comando é usado para definir o mês e ano da defesa. Por exemplo, Janeiro de 2016 deve ser inserido como ```\date{01}{2016}```.
-- ```\field{}``` -- Esse comando adiciona os campos da área de pesquisa do trabalho a ser desenvolvido de acordo com a classificação de área da ACM. Esse comando é utilizado somente quando a opção de classe ```project``` for escolhida para elaboração do documento.
+- ```\department{}``` -- Quanto ao departamento, a princípio estão cadastradas as seguintes abreviaturas: EC (Engenharia Civil), EE (Engenharia Elétrica), EA (Engenharia Ambiental), CC (Ciência da Computação), LC (Licenciatura em Computação), AL (Engenharia de Alimentos), SAD (Sistemas de Apoio à Decisão), CD (Ciência de Dados), GGTI (Gestão e Governança de Tecnologia da Informação), IA (Inteligência Artificial) e PPGGTD (Governança e Transformação Digital). Você deve especificar o seu departamento usando uma das abreviaturas acima, por exemplo, ```\department{CC}```.
+- ```\date{}{}{}``` -- Este comando é usado para definir o dia, o mês e o ano da defesa. Por exemplo, 25 de março de 2016 deve ser inserido como ```\date{25}{03}{2016}```. A data aparece na folha de aprovação.
 
 ### Folha de Rosto
 É construída juntamente com a capa.
@@ -88,14 +86,14 @@ A Ficha Catalográfica não é gerada por esse template, deve ser inserida poste
 ### Folha de Aprovação
 
 
-Este elemento também é construída a partir do ```\maketitle```, se as opções escolhidas no documento forem: ```tcc```, ```tcc1``` ou ```tcc2```. 
-	
-Os orientadores não são necessariamente membros da banca examinadora do TCC. Assim, é necessário digitar os nomes de todos os avaliadores usando o comando ```examiner{}{}{}```. Os nomes dos examinadores são inseridos da seguinte forma:
+Este elemento é construído pelo comando ```\makepageapprove```, que deve ser chamado logo depois do ```\frontmatter``` (e da ficha catalográfica, quando houver). O texto de apresentação sai em tamanho 10, em espaço simples, seguido da data de aprovação definida em ```\date``` e das linhas de assinatura da banca.
+
+Os orientadores não são necessariamente membros da banca examinadora do TCC. Assim, é necessário digitar os nomes de todos os avaliadores usando o comando ```\examiner{}{}{}```. Os três campos são impressos nesta ordem, separados por espaço: tratamento, titulação e nome (com a instituição, se desejado):
 
 ```latex
-\examiner{Prof.}{Nome do Primeiro Examinador Sobrenome}{Dr.}
-\examiner{Prof.}{Nome do Segundo Examinador Sobrenome}{Me.}
-\examiner{Prof.}{Nome do Terceiro Examinador Sobrenome}{Ma.}
+\examiner{Prof.}{Dr.}{Nome do Primeiro Examinador, UFT}
+\examiner{Profa.}{Dra.}{Nome da Segunda Examinadora, UFT}
+\examiner{Prof.}{Me.}{Nome do Terceiro Examinador, IFTO}
 ```
 
 ### Antecedendo _Resumo_ e _Abstract_
@@ -121,7 +119,7 @@ As palavras chaves em língua estrangeira também devem ser descritas para cria�
 
 ### Dedicatória (Opcional)
 
-Este comando foi adicionado por conveniência. O texto de entrada é colocado no lado inferior direito de uma página em branco. Deve ser enfatizado e em tamanho normal. A forma correta de utilizar esta macro é:
+Este comando foi adicionado por conveniência. O texto de entrada é colocado no lado inferior direito de uma página em branco. A classe o apresenta em itálico e em tamanho normal. A forma correta de utilizar esta macro é:
 
 ```latex
 \dedication{A alguém cujo valor é digno desta dedicatória.}
@@ -160,9 +158,6 @@ Estas listas são lexicograficamente classificadas usando o programa \emph{MakeI
 \documentclass[tcc]{uftex}
 % --------------------------------------------------------------------- %
 \usepackage[alf,abnt-emphasize=bf]{abntex2cite}
-\renewcommand{\backrefpagesname}{}
-\renewcommand{\backref}{}
-\renewcommand*{\backrefalt}[4]{}
 % ----  Esse comandos são necessário no pré-ambulo para a impressão da
 % lista de lista abreviatuas e de símbolos
 \makelosymbols
@@ -177,7 +172,7 @@ Estas listas são lexicograficamente classificadas usando o programa \emph{MakeI
   \advisor{Prof.}{Marcos}{da Oliveira}{Me.}
 
   \department{EC}
-  \date{03}{2016}
+  \date{25}{03}{2016}
 
   \keyword{Primeira palavra-chave}
   \keyword{Segunda palavra-chave}
@@ -224,12 +219,13 @@ Estas listas são lexicograficamente classificadas usando o programa \emph{MakeI
   \listoffigures
   % ---- Cria a lista de tabelas. OPCIONAL
   \listoftables 
+  % ---- Cria a lista de quadros (códigos com lstlisting). OPCIONAL
+  %\lstlistoflistings
   % ---- Cria o sumário. OBRIGATÓRIO
   \tableofcontents % sumário
 % --- Marca o inicio dos elementos textuais. Capítulos.
 \mainmatter
-% ---- Defino o espaçamento de um e meio centímetros
-\onehalfspacing
+% ---- O espaçamento 1,5 já é aplicado pela classe. Não use \onehalfspacing.
 % --------------------------------------------------------------------- %
 % Capítulos do trabalho
 % --------------------------------------------------------------------- %
@@ -239,16 +235,20 @@ Estas listas são lexicograficamente classificadas usando o programa \emph{MakeI
 .
 .
 \backmatter 
-\singlespacing   % espaçamento simples
 % --------------------------------------------------------------------- %
 % Bibliografia
 % --------------------------------------------------------------------- %
 \bibliography{tcc_exemplo}
 
 % --------------------------------------------------------------------- %
-% Anexos
+% Apêndices (elaborados pelo autor) e anexos (de terceiros)
 % --------------------------------------------------------------------- %
 \appendix
+\chapter{Questionário aplicado}
+.
+\anexos
+\chapter{Ficha de conduta ética}
+.
 
 \end{document}
 ```
@@ -279,20 +279,52 @@ Caso contrário utilizar \verb+\cite{}+ para citação indireta e \verb+\citeonl
 - **Imagens**. O formato de imagem padrão do _LaTeX_ é a _Encapsulated PostScript_ (EPS). Se você usar PDF _LaTeX_, o formato padrão se torna o PDF, mas você pode igualmente carregar arquivos PNG. Para tal, você deve digitar o nome do arquivo de imagem sem extensão, por exemplo, 
 
 ```latex
-\begin{figure}
+\begin{figure}[htbp]
+  \centering
   \caption{Legenda.}\label{chave_para_refencia_cruzada}
   \includegraphics[dimensões]{nome-do-arquivo}
+  \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 ```
 
+O título (```\caption```) vem **acima** da ilustração e a fonte vem **abaixo**, com o comando ```\fonte{}```, que imprime "Fonte: ..." em tamanho 10, centralizado. Vale o mesmo para tabelas e quadros. A fonte é obrigatória mesmo em elementos de elaboração própria.
+
 e o pdflatex irá procurar em primeiro lugar um arquivo chamado _nome-do-arquivo.pdf_ e depois para _nome-do-arquivo.png_.
 
-- **Fontes**. A fonte padrão em _LaTeX_ é o _Computer Modern_. Se você quiser uma versão melhorada, considere usar o pacote _lmodern_. Para usar o _Times_, é recomendado carregar o pacote ```mathptmx```. Há também uma versão melhorada da _Times_ disponível com o pacote ```tgtermes```. Você ainda pode usar o tipo de letra _Arial_ com o pacote ```uarial```. 
+- **Tipo de letra**. A classe já usa _Times_ (pacote ```mathptmx```), conforme o Manual UFT, e _Courier_ para código-fonte. Não é preciso carregar outro pacote de fonte.
 
 - **Hyperref**. Ao trabalhar com PDFs, há a possibilidade de adicionar informações extras para o arquivo como o nome do autor, título do documento, assunto, palavras-chave, etc. Isso é feito com facilidade através do pacote ```hyperref```. Também é útil para permitir _hiperlinks_. Felizmente, a classe _uftex_ vai fazer isso automaticamente se o pacote ```hyperref``` for carregado.
 
 - **Impressão**. Para que seu trabalho seja impresso corretamente, você deve garantir que qualquer opção de escala de página (por exemplo, a adequação ou encolhimento para área de impressão) não esteja habilitado. Este tipo de opção, muitas vezes vem em diálogo de impressão de softwares de visualização de documentos.
 
+
+- **Códigos-fonte (Quadros)**. O ambiente ```lstlisting``` gera um _Quadro_ numerado de forma contínua, com legenda acima e código em _Courier_ 10. A lista correspondente é criada com ```\lstlistoflistings``` (título "Lista de Quadros").
+
+```latex
+\begin{lstlisting}[language=C, caption={Exemplo de código}, label={qua:exemplo}]
+int main() { return 0; }
+\end{lstlisting}
+\fonte{Elaborado pelo autor (2026).}
+```
+
+- **Seções**. A numeração e a formatação seguem o Manual UFT: ```\chapter``` é a seção primária (negrito, caixa alta), ```\section``` a secundária (negrito), ```\subsection``` a terciária (normal), ```\subsubsection``` a quaternária (itálico) e ```\paragraph``` a quinária (sublinhado). O sumário vai até a quaternária.
+
+- **Espaçamento**. O texto já sai com entrelinhas 1,5. Citações longas (```quote```), notas de rodapé, legendas, fontes das ilustrações e referências saem em espaço simples automaticamente. Não use ```\onehalfspacing``` nem ```\singlespacing``` no documento: o ```\onehalfspacing``` do pacote setspace deixa o entrelinhas menor que o 1,5 exigido.
+
+### Apêndices e Anexos
+
+Apêndices são textos ou documentos elaborados pelo próprio autor; anexos são documentos de terceiros (por exemplo, fichas e termos já padronizados). Ambos vêm depois das referências:
+
+```latex
+\appendix          % ou \apendices
+\chapter{Questionário aplicado aos docentes}
+...
+\anexos
+\chapter{Ficha de conduta ética}
+...
+```
+
+Cada ```\chapter``` dentro desses blocos sai como "APÊNDICE A -- TÍTULO" (ou "ANEXO A -- TÍTULO"), e a primeira página de cada bloco recebe o título "APÊNDICES" (ou "ANEXOS") centralizado. Tudo entra no sumário automaticamente, então não use ```\addcontentsline``` nesses capítulos. Os títulos dos blocos podem ser trocados com ```\renewcommand{\apendicesname}{Apêndice}```, por exemplo.
 
 ## Referências Bibliográficas
 
@@ -302,9 +334,6 @@ Sabe-se que os dados bibliográficos podem ser facilmente mantidos com o auxíli
 \documentclass[tcc2]{uftex}
 % --------------------------------------------------------------------- %
 \usepackage[alf,abnt-emphasize=bf]{abntex2cite}
-\renewcommand{\backrefpagesname}{}
-\renewcommand{\backref}{}
-\renewcommand*{\backrefalt}[4]{}
 % ----  Esse comandos são necessário no pré-ambulo para a impressão da
 % lista de lista abreviatuas e de símbolos
 \makelosymbols
@@ -315,7 +344,6 @@ Sabe-se que os dados bibliográficos podem ser facilmente mantidos com o auxíli
 .
 .
 \backmatter 
-\singlespacing   
 % --------------------------------------------------------------------- %
 % Bibliografia
 % --------------------------------------------------------------------- %
@@ -326,6 +354,8 @@ Sabe-se que os dados bibliográficos podem ser facilmente mantidos com o auxíli
 ```
 
 > É necessária a inclusão na mesma pasta do projeto os pacotes do `abntex2` para geração das referências bibliográficas de acordo com o padrão _ABNT_.
+
+> As referências saem em espaço simples, alinhadas à esquerda e separadas por uma linha em branco. A classe também desativa a lista de páginas de citação (_backref_), que não faz parte do modelo UFT; as linhas ```\renewcommand{\backref}...``` usadas em versões antigas do exemplo continuam funcionando, mas não são mais necessárias.
 
 ### Algumas Referências
 

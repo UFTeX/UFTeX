@@ -2,8 +2,8 @@
 %  X.0.0 - novas funções
 %  0.X.0 - melhorias e / ou evoluções
 %  0.0.X - correção de bugs
-\def\fileversion{v2.3.1}
-\def\filedate{2026/05/28}
+\def\fileversion{v2.4.0}
+\def\filedate{2026/12/11}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass {uftex} %[\filedate\ \fileversion\ Classe personalizada para o curso de Ci\^encia da Computa\c{c}\~ao da UFT - CUP]
 
@@ -43,9 +43,17 @@
 % --------------- Utilização das mais variadas fórmulas matemáticas
 \RequirePackage{amsfonts,amsthm,amsopn,amssymb,latexsym}
 % --------------- Para utilização e formatação de código fonte em diversas linguagens
+% --------------- Courier para código-fonte (modelo UFT: Courier/Courier New, tamanho 10)
+\RequirePackage{courier}
+% --------------- Sublinhado com quebra de linha (seção quinária)
+\RequirePackage[normalem]{ulem}
 \RequirePackage{listings}
+% Código-fonte é apresentado como Quadro, com legenda acima e numeração contínua
+\renewcommand\lstlistingname{Quadro}
+\renewcommand\lstlistlistingname{Lista de Quadros}
 \lstset{ %
-basicstyle=\sffamily\footnotesize,       % the size of the fonts that are used for the code
+numberbychapter=false,
+basicstyle=\ttfamily\fontsize{10}{12}\selectfont, % Courier 10 conforme modelo UFT
 numbers=left,                   % where to put the line-numbers
 numberstyle=\footnotesize,      % the size of the fonts that are used for the line-numbers
 stepnumber=1,                   % the step between two line-numbers. If it's 1 each line will be numbered
@@ -53,7 +61,7 @@ numbersep=5pt,                  % how far the line-numbers are from the code
 showspaces=false,               % show spaces adding particular underscores
 showstringspaces=false,         % underline spaces within strings
 frame=single,	                % adds a frame around the code
-captionpos=b,                   % sets the caption-position to bottom
+captionpos=t,                   % legenda acima (identificação do quadro)
 breaklines=true,                % sets automatic line breaking
 breakatwhitespace=false,        % sets if automatic breaks should only happen at whitespace
 backgroundcolor=\color[rgb]{1.0,1.0,1.0}, % choose the background color.
@@ -66,6 +74,10 @@ xrightmargin=10pt
 \RequirePackage[a4paper,top=3cm,bottom=2.0cm,left=3.0cm,right=2.cm]{geometry} 
 % --------------- Links em preto
 \RequirePackage[pdftex,unicode=true,plainpages=false,pdfpagelabels,pagebackref,colorlinks=true,citecolor=black,linkcolor=black,urlcolor=black,filecolor=black,bookmarksopen=true]{hyperref}
+% --------------- Sem a lista "Citado na(s) página(s)" ao fim de cada referência (não existe no modelo UFT).
+% O pagebackref continua carregado por compatibilidade com preâmbulos que redefinem \backref.
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{}
 % --------------- soluciona o problema com o hyperref e capitulos
 %\RequirePackage[all]{hypcap}
 % --------------- Estilo de referências bibliográficas
@@ -107,37 +119,33 @@ xrightmargin=10pt
 {\normalsize\bfseries}{\thesection}{1em}{}
 \titleformat{\subsection}
 {\normalsize}{\thesubsection}{1em}{}
+% Correspondência dos níveis (NBR 6024): chapter = primária (1),
+% section = secundária (1.1), subsection = terciária (1.1.1),
+% subsubsection = quaternária (1.1.1.1), paragraph = quinária (1.1.1.1.1)
+% Seção quaternária: minúsculo itálico (Manual UFT 2022, sec. 4; sumário do modelo)
 \titleformat{\subsubsection}
-{\normalsize}{\thesubsubsection}{1em}{}
-% Secao quaternaria: minusculo italico (Manual UFT 2022, sec. 4)
-\titleformat{\paragraph}
-{\normalsize\itshape}{\theparagraph}{1em}{}
-\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1em}
-% Secao quinaria: minusculo sublinhado (Manual UFT 2022, sec. 4)
-\titleformat{\subparagraph}
-{\normalsize\underline}{\thesubparagraph}{1em}{}
-\titlespacing*{\subparagraph}{\parindent}{3.25ex plus 1ex minus .2ex}{1em}
+{\normalsize\itshape}{\thesubsubsection}{1em}{}
+% Seção quinária: minúsculo sublinhado (Manual UFT 2022, sec. 4)
+\titleformat{\paragraph}[hang]
+{\normalsize}{\theparagraph}{1em}{\uline}
+\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
 
-% Habilita numeracao ate o 5. nivel (quinaria)
-\setcounter{secnumdepth}{5}
+% Numeração até a quinária e sumário até a quaternária
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
 
 % Defining how is typeset the \chapter
+% Título de capítulo: número + título, negrito, caixa alta, alinhado à esquerda.
+% (a versão anterior usava \textwidth-4ex-1ex sem o pacote calc e imprimia
+%  "-4ex-1ex" no título; agora usa \dimexpr)
 \def\@makechapterhead#1{%
-  {%
-%  \noindent\rule{\textwidth}{1.7pt}\\\par
-  \normalfont\bfseries
-  \vspace*{0pt}%
-  \noindent%
-  \parbox[b]{\textwidth}{%
-    \parbox[t]{4ex}{\thechapter}%
-    \parbox[t]{\textwidth-4ex-1ex}%
-      {\interlinepenalty\@M\raggedright%
-        \MakeUppercase{\bf #1}
-      }%
-    \vspace*{10pt}
-    }\\[2pt]%
-  \vspace{0pt}%
-  }%
+  {\normalfont\bfseries\noindent
+   \ifnum\c@secnumdepth>\m@ne\if@mainmatter
+     \makebox[4ex][l]{\thechapter}%
+   \fi\fi
+   \parbox[t]{\dimexpr\textwidth-4ex\relax}{%
+     \interlinepenalty\@M\raggedright\MakeUppercase{#1}}\par}%
+  \vspace{24pt}%
 }
 
 % Defining how is typeset the \chapter*
@@ -189,12 +197,17 @@ xrightmargin=10pt
        \begingroup
         \parindent \z@ \rightskip \@pnumwidth
          \parfillskip -\@pnumwidth
-          \normalsize%\itshape                 
-         \leavevmode                
+          \normalsize\itshape
+         \leavevmode
          #1\hfil \cftdotfill{\cftdotsep} \hbox to\@pnumwidth{\hss #2}\medskip\par
        \endgroup}
 
 
+
+% --------------- Referências: espaço simples, alinhadas à esquerda, uma linha em branco entre elas
+\g@addto@macro\@openbib@code{%
+  \setlength{\itemsep}{12pt}\setlength{\parsep}{0pt}}
+\AddToHook{env/thebibliography/begin}{\setstretch{1.0}\raggedright}
 
 % --------------- Formatação das captions de figuras e tabelas
 \RequirePackage[labelsep=endash,singlelinecheck=false,justification=centering]{caption}
@@ -206,8 +219,66 @@ xrightmargin=10pt
                         \leftmargin=4cm%  whatever you need
                         \topsep=10pt%%%%%  whatever you need
                         \parsep        \z@ \@plus\p@}%
-                        \item\relax\fontsize{10pt}{12pt}\selectfont\setstretch{1.0}\ignorespaces}
+                        \item\relax\setstretch{1.0}\fontsize{10pt}{12pt}\selectfont\ignorespaces}
                {\endlist}
+% (\setstretch precisa vir antes de \fontsize: ele chama \@currsize e
+%  devolvia a fonte para 12 pt, anulando o tamanho reduzido da citação)
+% ------------------------------------------------------------------------------------------------------ %
+% Fonte abaixo de figuras, tabelas e quadros (tamanho 10, centralizada)
+% Uso: \fonte{Adaptado de Autor (2020)}
+\newcommand\fonte[1]{%
+  \par\vspace{2pt}%
+  {\centering\setstretch{1.0}\fontsize{10pt}{12pt}\selectfont Fonte: #1\par}}
+% ------------------------------------------------------------------------------------------------------ %
+% Apêndices e anexos
+% Uso: \appendix (ou \apendices) e depois \chapter{Título} para cada apêndice;
+%      \anexos e depois \chapter{Título} para cada anexo.
+% Gera, na primeira página do grupo, o título "APÊNDICES"/"ANEXOS" centralizado
+% em negrito e, para cada item, "APÊNDICE A -- TÍTULO" (idem no sumário).
+\newcommand\apendicesname{Ap\^endices}
+\newcommand\anexosname{Anexos}
+\newcommand\apendicename{Ap\^endice}
+\newcommand\anexoname{Anexo}
+\newif\if@uft@firstannex
+\def\uft@annex@setup#1#2{%
+  \if@openright\cleardoublepage\else\clearpage\fi
+  \@mainmattertrue
+  \setcounter{chapter}{0}%
+  \setcounter{section}{0}%
+  \gdef\thechapter{\@Alph\c@chapter}%
+  \gdef\@chapapp{#2}%
+  \gdef\uft@annex@group{#1}%
+  \global\@uft@firstannextrue
+  \global\let\chapter\uft@annex@chapter}
+\renewcommand\appendix{\uft@annex@setup{\apendicesname}{\apendicename}}
+\newcommand\apendices{\appendix}
+\newcommand\anexos{\uft@annex@setup{\anexosname}{\anexoname}}
+\newcommand\uft@annex@chapter{%
+  \if@uft@firstannex
+    \global\@uft@firstannexfalse
+  \else
+    \if@openright\cleardoublepage\else\clearpage\fi
+  \fi
+  \thispagestyle{plain}%
+  \global\@topnum\z@
+  \secdef\uft@annex@\uft@annex@s}
+\def\uft@annex@[#1]#2{%
+  \ifx\uft@annex@group\@empty\else
+    \phantomsection
+    \addcontentsline{toc}{chapter}{\uft@annex@group}%
+    {\centering\normalfont\bfseries\MakeUppercase{\uft@annex@group}\par}%
+    \vspace{24pt}%
+    \global\let\uft@annex@group\@empty
+  \fi
+  \refstepcounter{chapter}%
+  \addcontentsline{toc}{chapter}{\@chapapp\ \thechapter\ -- #1}%
+  \chaptermark{#1}%
+  {\normalfont\noindent\interlinepenalty\@M\raggedright
+   \MakeUppercase{\@chapapp\ \thechapter\ -- #2}\par}%
+  \vspace{24pt}%
+  \@afterheading}
+\def\uft@annex@s#1{\@makeschapterhead{#1}\@afterheading}
+\let\uft@annex@group\@empty
 % ------------------------------------------------------------------------------------------------------ %
 \DeclareOption{tcc}{%
   \newcommand{\@degree}{B.el.}
@@ -357,6 +428,9 @@ xrightmargin=10pt
   \let\@evenfoot\@empty
   \let\@evenhead\@oddhead
 }
+% Cópia do estilo plain, restaurada pelo \mainmatter (antes só existia
+% se o documento chamasse \frontmatter)
+\let\oldplain\ps@plain
 
 \zref@newprop{chaptitle}{}
 \zref@addprop{main}{chaptitle}
@@ -393,7 +467,8 @@ xrightmargin=10pt
 \begin{center}
 \includegraphics[scale=.3]{../classe_uftex/logouft}\\
 \setstretch{1}
-\MakeUppercase{\bf\frontcover@maintext}
+% Instituição, câmpus e curso em 14 pt (modelo UFT)
+{\fontsize{14pt}{17pt}\selectfont\MakeUppercase{\bf\frontcover@maintext}\par}
 \end{center}
   %
   \begin{center}
@@ -418,12 +493,13 @@ xrightmargin=10pt
   \vfill
   \begin{flushright}
   \begin{minipage}{8.45cm}
-  \setstretch{1}
+  % Natureza do trabalho em 10 pt, espaço simples (modelo UFT)
+  \setstretch{1}\fontsize{10pt}{12pt}\selectfont
   \frontpage@maintext
   \end{minipage}\par
  \end{flushright}
   \vfill
-  \frontpage@bottomtext}
+  {\bfseries\frontpage@bottomtext}}
 % ------------------------------------------------------------------------------------------------------ %
 \newcommand\makepageapprove{%
   \begin{center}
@@ -434,7 +510,7 @@ xrightmargin=10pt
   \vfill
   \begin{flushright}
   \begin{minipage}{8.45cm}
-  \setstretch{1}
+  \setstretch{1}\fontsize{10pt}{12pt}\selectfont
   \approvepage@maintext
   \end{minipage}
  \end{flushright}
@@ -443,14 +519,13 @@ xrightmargin=10pt
 
 \vspace{1cm}
 
-\noindent Banca Examinadora:
+\noindent Banca Examinadora
      \begin{center}
         \count1=0
-        \@whilenum \count1<\@examiner \do {
-            \vskip26\p@ \baselineskip12pt
-        \eqmakebox[signture@list][c]{\hrulefill}\\
-        \eqmakebox[signture@list][c]{%
-            \ \ \ \protect\csname uftExaminer:\the\count1 \endcsname\ \ \ }\\
+        \@whilenum \count1<\@examiner \do {%
+            \vskip26\p@
+            \parbox{11cm}{\centering\setstretch{1}\rule{11cm}{.4pt}\\
+              \csname uftExaminer:\the\count1 \endcsname}\par
             \advance\count1 by 1}
      \end{center}
 }
@@ -507,7 +582,7 @@ xrightmargin=10pt
     \vspace*{\fill}
     \begin{flushright}
       \begin{minipage}{60mm}
-        \raggedleft \normalsize \@dedic
+        \raggedleft \normalsize\itshape \@dedic % itálico, à direita, base da página
       \end{minipage}
     \end{flushright}}
 % ------------------------------------------------------------------------------------------------------ %
@@ -546,7 +621,6 @@ xrightmargin=10pt
 \cleardoublepage
 \thispagestyle{empty}
 \chapter*{Agradecimentos}
-\noindent
 }{\vspace*{\fill}}
 % ------------------------------------------------------------------------------------------------------ %
 \newcommand\printlosymbols{%
@@ -638,7 +712,7 @@ xrightmargin=10pt
   {\if@restonecol\onecolumn\else\clearpage\fi}
 % ------------------------------------------------------------------------------------------------------ %
 \newcommand\glossaryname{Glossary}
-\newcommand\listabbreviationname{Lista de Siglas}
+\newcommand\listabbreviationname{Lista de Abreviaturas e Siglas}
 \newcommand\listsymbolname{Lista de S{\' i}mbolos}
 \newcommand\local@advisorstring{Orientador}
 \newcommand\local@coadvisorstring{Coorientador}
